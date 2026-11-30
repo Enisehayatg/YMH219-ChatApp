@@ -1,0 +1,500 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:ChatApp.ViewModels"
+        xmlns:models="using:ChatApp.Models"
+        x:Class="ChatApp.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Title="{Binding WindowTitle}"
+        Background="#0F172A"
+        Foreground="#F8FAFC"
+        Width="1040"
+        Height="720"
+        MinWidth="820"
+        MinHeight="560">
+
+  <Window.Styles>
+    <!-- Kart Yüzeyleri -->
+    <Style Selector="Border.card">
+      <Setter Property="Background" Value="#1E293B" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="BorderBrush" Value="#334155" />
+      <Setter Property="CornerRadius" Value="12" />
+      <Setter Property="Padding" Value="16" />
+    </Style>
+
+    <!-- Giriş Kutuları -->
+    <Style Selector="TextBox.modernInput">
+      <Setter Property="Background" Value="#0F172A" />
+      <Setter Property="Foreground" Value="#F8FAFC" />
+      <Setter Property="BorderBrush" Value="#334155" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="8" />
+      <Setter Property="Padding" Value="10,7" />
+    </Style>
+    <Style Selector="TextBox.modernInput:focus /template/ Border#PART_BorderElement">
+      <Setter Property="BorderBrush" Value="#3B82F6" />
+      <Setter Property="Background" Value="#0F172A" />
+    </Style>
+    <Style Selector="TextBox.modernInput:pointerover /template/ Border#PART_BorderElement">
+      <Setter Property="BorderBrush" Value="#475569" />
+      <Setter Property="Background" Value="#0F172A" />
+    </Style>
+
+    <!-- Canlı Durum Hap (Pill) Rozetleri -->
+    <Style Selector="Border.statusPill">
+      <Setter Property="Background" Value="#26EF4444" />
+      <Setter Property="BorderBrush" Value="#66EF4444" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="999" />
+      <Setter Property="Padding" Value="12,6" />
+    </Style>
+    <Style Selector="Border.statusPill.active">
+      <Setter Property="Background" Value="#2610B981" />
+      <Setter Property="BorderBrush" Value="#6610B981" />
+    </Style>
+
+    <Style Selector="Ellipse.statusDot">
+      <Setter Property="Fill" Value="#EF4444" />
+    </Style>
+    <Style Selector="Ellipse.statusDot.active">
+      <Setter Property="Fill" Value="#10B981" />
+    </Style>
+
+    <Style Selector="TextBlock.statusPillText">
+      <Setter Property="Foreground" Value="#FCA5A5" />
+      <Setter Property="FontSize" Value="12" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
+    <Style Selector="TextBlock.statusPillText.active">
+      <Setter Property="Foreground" Value="#6EE7B7" />
+    </Style>
+
+    <!-- Renkli Buton Hiyerarşisi -->
+    <Style Selector="Button.actionBtn">
+      <Setter Property="Foreground" Value="#FFFFFF" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="CornerRadius" Value="8" />
+      <Setter Property="Padding" Value="12,8" />
+      <Setter Property="BorderThickness" Value="0" />
+      <Setter Property="Cursor" Value="Hand" />
+    </Style>
+    <Style Selector="Button.actionBtn:disabled /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Opacity" Value="0.4" />
+    </Style>
+
+    <!-- Mavi/Indigo: Sunucuyu Başlat & Bağlan -->
+    <Style Selector="Button.btnPrimary">
+      <Setter Property="Background" Value="#3B82F6" />
+    </Style>
+    <Style Selector="Button.btnPrimary:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="#2563EB" />
+      <Setter Property="TextBlock.Foreground" Value="#FFFFFF" />
+    </Style>
+    <Style Selector="Button.btnPrimary:pressed /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="#1D4ED8" />
+      <Setter Property="TextBlock.Foreground" Value="#FFFFFF" />
+    </Style>
+    <Style Selector="Button.btnPrimary:disabled /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="#3B82F6" />
+      <Setter Property="TextBlock.Foreground" Value="#FFFFFF" />
+    </Style>
+
+    <!-- Yumuşak Kırmızı: Sunucuyu Durdur & Bağlantıyı Kes -->
+    <Style Selector="Button.btnDanger">
+      <Setter Property="Background" Value="#EF4444" />
+    </Style>
+    <Style Selector="Button.btnDanger:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="#DC2626" />
+      <Setter Property="TextBlock.Foreground" Value="#FFFFFF" />
+    </Style>
+    <Style Selector="Button.btnDanger:pressed /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="#B91C1C" />
+      <Setter Property="TextBlock.Foreground" Value="#FFFFFF" />
+    </Style>
+    <Style Selector="Button.btnDanger:disabled /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="#EF4444" />
+      <Setter Property="TextBlock.Foreground" Value="#FFFFFF" />
+    </Style>
+
+    <!-- Canlı Zümrüt Yeşili: Mesaj Gönder -->
+    <Style Selector="Button.btnSuccess">
+      <Setter Property="Background" Value="#10B981" />
+    </Style>
+    <Style Selector="Button.btnSuccess:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="#059669" />
+      <Setter Property="TextBlock.Foreground" Value="#FFFFFF" />
+    </Style>
+    <Style Selector="Button.btnSuccess:pressed /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="#047857" />
+      <Setter Property="TextBlock.Foreground" Value="#FFFFFF" />
+    </Style>
+    <Style Selector="Button.btnSuccess:disabled /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="#10B981" />
+      <Setter Property="TextBlock.Foreground" Value="#FFFFFF" />
+    </Style>
+
+    <!-- Sohbet Listesi: Varsayılan satır seçim/hover arkaplanını kaldır -->
+    <Style Selector="ListBox.chatList">
+      <Setter Property="Background" Value="#0F172A" />
+      <Setter Property="BorderBrush" Value="#334155" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="10" />
+      <Setter Property="Padding" Value="10" />
+    </Style>
+    <Style Selector="ListBox.chatList ListBoxItem">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="Padding" Value="2,4" />
+      <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+    </Style>
+    <Style Selector="ListBox.chatList ListBoxItem:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="Transparent" />
+    </Style>
+    <Style Selector="ListBox.chatList ListBoxItem:selected /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="Transparent" />
+    </Style>
+
+    <!-- Bağlı İstemciler Listesi -->
+    <Style Selector="ListBox.clientList">
+      <Setter Property="Background" Value="#0F172A" />
+      <Setter Property="BorderBrush" Value="#334155" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="10" />
+      <Setter Property="Padding" Value="6" />
+    </Style>
+    <Style Selector="ListBox.clientList ListBoxItem">
+      <Setter Property="Padding" Value="8,6" />
+      <Setter Property="CornerRadius" Value="6" />
+    </Style>
+
+    <!-- Alt Durum Çubuğu -->
+    <Style Selector="Border.statusBar">
+      <Setter Property="Background" Value="#1E293B" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="BorderBrush" Value="#334155" />
+      <Setter Property="CornerRadius" Value="10" />
+      <Setter Property="Padding" Value="14,9" />
+    </Style>
+    <Style Selector="Border.statusBar.error">
+      <Setter Property="BorderBrush" Value="#EF4444" />
+      <Setter Property="Background" Value="#26EF4444" />
+    </Style>
+
+    <Style Selector="TextBlock.statusText">
+      <Setter Property="Foreground" Value="#CBD5E1" />
+    </Style>
+    <Style Selector="TextBlock.statusText.error">
+      <Setter Property="Foreground" Value="#FCA5A5" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
+  </Window.Styles>
+
+  <Grid Margin="18" RowDefinitions="Auto,*,Auto">
+    <!-- Üst Başlık ve Canlı Durum Rozetleri -->
+    <Grid Grid.Row="0" ColumnDefinitions="*,Auto" Margin="0,0,0,14">
+      <StackPanel Spacing="3" Margin="0,0,12,0">
+        <TextBlock Text="İstemci-Sunucu Chat Uygulaması"
+                   FontSize="22"
+                   FontWeight="Bold"
+                   Foreground="#F8FAFC" />
+        <TextBlock Text="Aynı veya farklı pencerelerden TCP/IP Sunucu başlatabilir ve İstemci olarak bağlanabilirsiniz."
+                   FontSize="12.5"
+                   Foreground="#94A3B8" />
+      </StackPanel>
+
+      <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+        <!-- Sunucu Durum Rozeti -->
+        <Border Classes="statusPill" Classes.active="{Binding IsServerRunning}">
+          <StackPanel Orientation="Horizontal" Spacing="7" VerticalAlignment="Center">
+            <Ellipse Classes="statusDot" Classes.active="{Binding IsServerRunning}" Width="8" Height="8" />
+            <TextBlock Classes="statusPillText"
+                       Classes.active="{Binding IsServerRunning}"
+                       Text="{Binding ServerStatusText, StringFormat='Sunucu: {0}'}" />
+          </StackPanel>
+        </Border>
+
+        <!-- İstemci Durum Rozeti -->
+        <Border Classes="statusPill" Classes.active="{Binding IsClientConnected}">
+          <StackPanel Orientation="Horizontal" Spacing="7" VerticalAlignment="Center">
+            <Ellipse Classes="statusDot" Classes.active="{Binding IsClientConnected}" Width="8" Height="8" />
+            <TextBlock Classes="statusPillText"
+                       Classes.active="{Binding IsClientConnected}"
+                       Text="{Binding ClientStatusText, StringFormat='İstemci: {0}'}" />
+          </StackPanel>
+        </Border>
+      </StackPanel>
+    </Grid>
+
+    <!-- Ana İçerik: Sol (Sunucu + İstemci), Sağ (Canlı Sohbet Balonları) -->
+    <Grid Grid.Row="1" ColumnDefinitions="345,*">
+      <!-- Sol Kolon -->
+      <Grid Grid.Column="0" RowDefinitions="*,Auto" Margin="0,0,16,0">
+        <!-- Sunucu Bölümü -->
+        <Border Grid.Row="0" Classes="card" Margin="0,0,0,14">
+          <Grid RowDefinitions="Auto,Auto,Auto,Auto,*">
+            <TextBlock Grid.Row="0"
+                       Text="Sunucu (Server)"
+                       FontSize="15.5"
+                       FontWeight="Bold"
+                       Foreground="#F8FAFC"
+                       Margin="0,0,0,12" />
+
+            <Grid Grid.Row="1" ColumnDefinitions="Auto,*" Margin="0,0,0,10">
+              <TextBlock Grid.Column="0"
+                         Text="Port:"
+                         Foreground="#CBD5E1"
+                         VerticalAlignment="Center"
+                         Margin="0,0,10,0" />
+              <TextBox Grid.Column="1"
+                       Classes="modernInput"
+                       Text="{Binding ServerPortText}"
+                       Watermark="5000"
+                       IsEnabled="{Binding !IsServerRunning}" />
+            </Grid>
+
+            <Grid Grid.Row="2" ColumnDefinitions="*,*" Margin="0,0,0,12">
+              <Button Grid.Column="0"
+                      Classes="actionBtn btnPrimary"
+                      Content="Sunucuyu Başlat"
+                      Margin="0,0,4,0"
+                      HorizontalAlignment="Stretch"
+                      HorizontalContentAlignment="Center"
+                      Command="{Binding StartServerCommand}" />
+              <Button Grid.Column="1"
+                      Classes="actionBtn btnDanger"
+                      Content="Sunucuyu Durdur"
+                      Margin="4,0,0,0"
+                      HorizontalAlignment="Stretch"
+                      HorizontalContentAlignment="Center"
+                      Command="{Binding StopServerCommand}" />
+            </Grid>
+
+            <TextBlock Grid.Row="3"
+                       Text="Bağlı İstemciler"
+                       FontSize="13"
+                       FontWeight="SemiBold"
+                       Foreground="#CBD5E1"
+                       Margin="0,2,0,8" />
+
+            <ListBox Grid.Row="4"
+                     Classes="clientList"
+                     ItemsSource="{Binding ConnectedClients}">
+              <ListBox.ItemTemplate>
+                <DataTemplate x:DataType="models:ClientSession">
+                  <Grid ColumnDefinitions="Auto,*,Auto" VerticalAlignment="Center">
+                    <Ellipse Grid.Column="0"
+                             Width="8"
+                             Height="8"
+                             Fill="#10B981"
+                             VerticalAlignment="Center"
+                             Margin="0,0,8,0" />
+                    <TextBlock Grid.Column="1"
+                               Text="{Binding Username}"
+                               FontSize="13"
+                               FontWeight="SemiBold"
+                               Foreground="#F8FAFC"
+                               VerticalAlignment="Center" />
+                    <TextBlock Grid.Column="2"
+                               Text="{Binding RemoteEndPoint}"
+                               FontSize="11"
+                               Foreground="#94A3B8"
+                               VerticalAlignment="Center"
+                               Margin="6,0,0,0" />
+                  </Grid>
+                </DataTemplate>
+              </ListBox.ItemTemplate>
+            </ListBox>
+          </Grid>
+        </Border>
+
+        <!-- İstemci Bölümü -->
+        <Border Grid.Row="1" Classes="card">
+          <StackPanel Spacing="12">
+            <TextBlock Text="İstemci (Client)"
+                       FontSize="15.5"
+                       FontWeight="Bold"
+                       Foreground="#F8FAFC" />
+
+            <Grid ColumnDefinitions="98,*" RowDefinitions="Auto,Auto,Auto">
+              <TextBlock Grid.Row="0" Grid.Column="0" Text="Sunucu IP:" Foreground="#CBD5E1" VerticalAlignment="Center" Margin="0,0,8,8" />
+              <TextBox Grid.Row="0" Grid.Column="1"
+                       Classes="modernInput"
+                       Margin="0,0,0,8"
+                       Text="{Binding ClientHost}"
+                       Watermark="127.0.0.1"
+                       IsEnabled="{Binding !IsClientConnected}" />
+
+              <TextBlock Grid.Row="1" Grid.Column="0" Text="Port:" Foreground="#CBD5E1" VerticalAlignment="Center" Margin="0,0,8,8" />
+              <TextBox Grid.Row="1" Grid.Column="1"
+                       Classes="modernInput"
+                       Margin="0,0,0,8"
+                       Text="{Binding ClientPortText}"
+                       Watermark="5000"
+                       IsEnabled="{Binding !IsClientConnected}" />
+
+              <TextBlock Grid.Row="2" Grid.Column="0" Text="Kullanıcı Adı:" Foreground="#CBD5E1" VerticalAlignment="Center" Margin="0,0,8,0" />
+              <TextBox Grid.Row="2" Grid.Column="1"
+                       Classes="modernInput"
+                       Text="{Binding Username}"
+                       Watermark="Örn: Ahmet"
+                       IsEnabled="{Binding !IsClientConnected}" />
+            </Grid>
+
+            <Grid ColumnDefinitions="*,*">
+              <Button Grid.Column="0"
+                      Classes="actionBtn btnPrimary"
+                      Content="Bağlan"
+                      Margin="0,0,4,0"
+                      HorizontalAlignment="Stretch"
+                      HorizontalContentAlignment="Center"
+                      Command="{Binding ConnectCommand}" />
+              <Button Grid.Column="1"
+                      Classes="actionBtn btnDanger"
+                      Content="Bağlantıyı Kes"
+                      Margin="4,0,0,0"
+                      HorizontalAlignment="Stretch"
+                      HorizontalContentAlignment="Center"
+                      Command="{Binding DisconnectCommand}" />
+            </Grid>
+          </StackPanel>
+        </Border>
+      </Grid>
+
+      <!-- Sağ Kolon: Gerçek Sohbet Balonlu Canlı Sohbet Ekranı -->
+      <Border Grid.Column="1" Classes="card">
+        <Grid RowDefinitions="Auto,*,Auto">
+          <TextBlock Grid.Row="0"
+                     Text="Canlı Sohbet Ekranı"
+                     FontSize="15.5"
+                     FontWeight="Bold"
+                     Foreground="#F8FAFC"
+                     Margin="0,0,0,12" />
+
+          <ListBox Grid.Row="1"
+                   x:Name="MessagesListBox"
+                   Classes="chatList"
+                   Margin="0,0,0,12"
+                   ItemsSource="{Binding Messages}"
+                   SelectionMode="Single">
+            <ListBox.ItemTemplate>
+              <DataTemplate x:DataType="models:ChatMessage">
+                <Grid>
+                  <!-- 1. Kendi Mesajım: Sağa Yaslı Mavi Balon -->
+                  <Border IsVisible="{Binding IsOwnMessage}"
+                          HorizontalAlignment="Right"
+                          MaxWidth="460"
+                          Background="#2563EB"
+                          BorderBrush="#3B82F6"
+                          BorderThickness="1"
+                          CornerRadius="14,14,4,14"
+                          Padding="12,8"
+                          Margin="48,2,4,2">
+                    <StackPanel Spacing="3">
+                      <TextBlock Text="{Binding SenderName}"
+                                 FontSize="12"
+                                 FontWeight="Bold"
+                                 Foreground="#BFDBFE" />
+                      <TextBlock Text="{Binding Content}"
+                                 FontSize="13.5"
+                                 Foreground="#FFFFFF"
+                                 TextWrapping="Wrap" />
+                      <TextBlock Text="{Binding FormattedTimeOnly}"
+                                 FontSize="10.5"
+                                 Foreground="#DBEAFE"
+                                 Opacity="0.85"
+                                 HorizontalAlignment="Right"
+                                 Margin="0,2,0,0" />
+                    </StackPanel>
+                  </Border>
+
+                  <!-- 2. Diğer Kullanıcı Mesajı: Sola Yaslı Koyu Gri Balon -->
+                  <Border IsVisible="{Binding IsOtherMessage}"
+                          HorizontalAlignment="Left"
+                          MaxWidth="460"
+                          Background="#1E293B"
+                          BorderBrush="#334155"
+                          BorderThickness="1"
+                          CornerRadius="14,14,14,4"
+                          Padding="12,8"
+                          Margin="4,2,48,2">
+                    <StackPanel Spacing="3">
+                      <TextBlock Text="{Binding SenderName}"
+                                 FontSize="12"
+                                 FontWeight="Bold"
+                                 Foreground="#38BDF8" />
+                      <TextBlock Text="{Binding Content}"
+                                 FontSize="13.5"
+                                 Foreground="#F1F5F9"
+                                 TextWrapping="Wrap" />
+                      <TextBlock Text="{Binding FormattedTimeOnly}"
+                                 FontSize="10.5"
+                                 Foreground="#94A3B8"
+                                 HorizontalAlignment="Right"
+                                 Margin="0,2,0,0" />
+                    </StackPanel>
+                  </Border>
+
+                  <!-- 3. Sistem Bildirimi (Katıldı / Ayrıldı): Ortada Soluk Gri Rozet -->
+                  <Border IsVisible="{Binding IsSystemMessage}"
+                          HorizontalAlignment="Center"
+                          Background="#1E293B"
+                          BorderBrush="#334155"
+                          BorderThickness="1"
+                          CornerRadius="999"
+                          Padding="12,5"
+                          Margin="12,4">
+                    <TextBlock FontSize="11.5"
+                               Foreground="#94A3B8"
+                               TextWrapping="Wrap"
+                               TextAlignment="Center">
+                      <Run Text="{Binding FormattedTimestamp}" />
+                      <Run Text=" " />
+                      <Run Text="{Binding Content}" />
+                    </TextBlock>
+                  </Border>
+                </Grid>
+              </DataTemplate>
+            </ListBox.ItemTemplate>
+          </ListBox>
+
+          <Grid Grid.Row="2" ColumnDefinitions="*,Auto">
+            <TextBox Grid.Column="0"
+                     x:Name="MessageInputBox"
+                     Classes="modernInput"
+                     Margin="0,0,10,0"
+                     Text="{Binding OutgoingMessage}"
+                     Watermark="Mesajınızı yazın ve Enter veya Mesaj Gönder ile yollayın..."
+                     IsEnabled="{Binding IsClientConnected}" />
+            <Button Grid.Column="1"
+                    Classes="actionBtn btnSuccess"
+                    Content="Mesaj Gönder"
+                    Padding="18,8"
+                    Command="{Binding SendMessageCommand}" />
+          </Grid>
+        </Grid>
+      </Border>
+    </Grid>
+
+    <!-- Alt Durum Çubuğu -->
+    <Border Grid.Row="2"
+            Margin="0,14,0,0"
+            Classes="statusBar"
+            Classes.error="{Binding IsErrorStatus}">
+      <Grid ColumnDefinitions="Auto,*">
+        <TextBlock Grid.Column="0"
+                   Text="Durum:"
+                   FontSize="12"
+                   FontWeight="Bold"
+                   Foreground="#94A3B8"
+                   Margin="0,0,8,0"
+                   VerticalAlignment="Center" />
+        <TextBlock Grid.Column="1"
+                   Classes="statusText"
+                   Classes.error="{Binding IsErrorStatus}"
+                   Text="{Binding StatusMessage}"
+                   FontSize="12"
+                   TextWrapping="Wrap"
+                   VerticalAlignment="Center" />
+      </Grid>
+    </Border>
+  </Grid>
+</Window>
